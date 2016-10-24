@@ -37,7 +37,7 @@ public class Logger : ILogger, IDisposable
 }
 ```
 Lets list some service registration examples using the `ServiceAttribute`:
-*  _Service as a Singleton, only resolvable by its interfaces_
+*  _Singleton service, only resolvable by its interfaces_
 ```csharp
 [Service]
 public class Logger : ILogger, IDisposable
@@ -50,7 +50,7 @@ public class Logger : ILogger, IDisposable
 serviceCollection.AddSingleton<ILogger, Logger>();
 serviceCollection.AddSingleton<IDisposable, Logger>();
 ```
-*  _Service as a Transient, only resolvable by specific interfaces_
+*  _Transient service, only resolvable by specific interfaces_
 ```csharp
 [Service(ServiceLifetime.Transient, TypesToRegister = new[] {typeof(ILogger)})]
 public class Logger : ILogger, IDisposable
@@ -62,7 +62,7 @@ public class Logger : ILogger, IDisposable
 \\ equivalent code
 serviceCollection.AddTransient<ILogger, Logger>();
 ```
-*  _Service as a Scoped, using `TryAdd`, resolvable by its interfaces and implementation_
+*  _Scoped service, using `TryAdd` and resolvable by its interfaces and implementation_
 ```csharp
 [Service(ServiceLifetime.Scoped, TryAdd = true, Registration = RegistrationType.All)]
 public class Logger : ILogger, IDisposable
