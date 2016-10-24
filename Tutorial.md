@@ -1,7 +1,7 @@
 ## Content
-* [Why should I use this library?](/gravity00/SimpleSoft.DependencyInjection/wiki/Tutorial#why-should-i-use-this-library)
-* [Installation](/gravity00/SimpleSoft.DependencyInjection/wiki/Tutorial#installation)
-* [Service attributes](/gravity00/SimpleSoft.DependencyInjection/wiki/Tutorial#service-attributes)
+* [Why should I use this library?](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#why-should-i-use-this-library)
+* [Installation](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#installation)
+* [Service attributes](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#service-attributes)
 
 ## Why should I use this library?
 Here are some of the reasons to use this little library:
@@ -10,10 +10,10 @@ Here are some of the reasons to use this little library:
 2. **`IServiceConfigurator` to aggregate related registrations** - if you wan't to put all related service registrations into a single bag, you can create `IServiceConfigurator` implementations and scan of manually add them into the services collection;
 
 ## Installation
-SimpleSoft's DependencyInjection can be installed via [NuGet](https://www.nuget.org/packages/SimpleSoft.DependencyInjection) packages. Just run the following command in your project or search for it in Visual Studio NuGet package explorer:
+SimpleSoft's DependencyInjection can be installed via [NuGet](https://www.nuget.org/packages/SimpleSoft.Extensions.DependencyInjection) packages. Just run the following command in your project or search for it in Visual Studio NuGet package explorer:
 
 ```Powershell
-Install-Package SimpleSoft.DependencyInjection
+Install-Package SimpleSoft.Extensions.DependencyInjection
 ```
 ## Service attributes
 This library brings the `ServiceAttribute` that can be used to mark some class to be loaded as a service into the `IServiceCollection`. The following code represents an interface that will be used to log messages, and an implementation that outputs those messages into the command line:
