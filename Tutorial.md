@@ -1,10 +1,11 @@
 ## Content
-* [Why should I use this library?](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#why-should-i-use-this-library)
+* [How can I use this library?](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#how-can-i-use-this-library)
 * [Installation](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#installation)
 * [Service attributes](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#service-attributes)
+* [Service configurator](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#service-configurator)
 
-## Why should I use this library?
-Here are some of the reasons to use this little library:
+## How can I use this library?
+Here are some of the ways you can use this little library:
 
 1. **Scanning assemblies for services** - if your dependency injection requirements aren't too complex, allowing the usage of `IServiceCollection` facade interface, and creating methods like `AddMvc` for you business logic is out of question because you use CI and use a plugin system to load your services, you can use `ServiceAttribute` or `IServiceConfigurator` classes to scan your assemblies and load them into the service collection;
 2. **`IServiceConfigurator` to aggregate related registrations** - if you wan't to put all related service registrations into a single bag, you can create `IServiceConfigurator` implementations and scan of manually add them into the services collection;
@@ -75,4 +76,53 @@ public class Logger : ILogger, IDisposable
 serviceCollection.TryAddScoped<ILogger, Logger>();
 serviceCollection.TryAddScoped<IDisposable, Logger>();
 serviceCollection.TryAddScoped<Logger>();
+```
+## Service configurator
+This library brings the `IServiceConfigurator` interface that can be used to manually add services into the  `IServiceCollection`, giving total registration control, but still allowing for assembly scan. The following code represents an interface that will be used to log messages, and an implementation that outputs those messages into the command line:
+```csharp
+public interface ILogger
+{
+	void Log(string message);
+}
+
+public class Logger : ILogger, IDisposable
+{
+	private readonly LoggerOptions _options;
+
+	public Logger(LoggerOptions options)
+	{
+		_options = options;
+	}
+
+	public void Log(string message)
+	{
+		if (_options.Enabled)
+			Console.WriteLine(message);
+	}
+
+	public void Dispose()
+	{
+		//  do nothing
+	}
+}
+
+public class LoggerOptions
+{
+	public bool Enabled { get; set; }
+}
+```
+In this case, because we want to add all the implementations as services, but change the `LoggerOptions.Enabled` to `true`, an implementation of `IServiceConfigurator` will be created.
+```csharp
+public class LoggerConfigurator : IServiceConfigurator
+{
+	public void Configure(IServiceCollection services)
+	{
+		services
+			.AddSingleton<ILogger, Logger>()
+			.AddSingleton(k => new LoggerOptions
+			{
+				Enabled = true
+			});
+	}
+}
 ```
