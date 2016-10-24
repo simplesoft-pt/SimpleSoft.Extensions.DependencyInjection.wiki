@@ -78,7 +78,7 @@ serviceCollection.TryAddScoped<IDisposable, Logger>();
 serviceCollection.TryAddScoped<Logger>();
 ```
 ## Service configurator
-This library brings the `IServiceConfigurator` interface that can be used to manually add services into the  `IServiceCollection`, giving total registration control, but still allowing for assembly scan. The following code represents an interface that will be used to log messages, and an implementation that outputs those messages into the command line:
+This library brings the `IServiceConfigurator` interface that can be used to manually add services into the  `IServiceCollection`, giving total registration control, but still allowing for assembly scan. The following code represents an interface that will be used to log messages, and an implementation that outputs those messages into the command line, based on a global logging options:
 ```csharp
 public interface ILogger
 {
