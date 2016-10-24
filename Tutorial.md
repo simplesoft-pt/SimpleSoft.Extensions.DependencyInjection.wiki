@@ -1,7 +1,7 @@
 ## Content
 * [Why should I use this library?](/gravity00/SimpleSoft.DependencyInjection/wiki/Tutorial#why-should-i-use-this-library)
-* [Installation](/gravity00/SimpleSOAPClient/wiki/Tutorial#installation)
-* [Service attributes](/gravity00/SimpleSOAPClient/wiki/Tutorial#service-attributes)
+* [Installation](/gravity00/SimpleSoft.DependencyInjection/wiki/Tutorial#installation)
+* [Service attributes](/gravity00/SimpleSoft.DependencyInjection/wiki/Tutorial#service-attributes)
 
 ## Why should I use this library?
 Here are some of the reasons to use this little library:
