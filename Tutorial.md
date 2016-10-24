@@ -3,12 +3,13 @@
 * [Installation](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#installation)
 * [Service attributes](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#service-attributes)
 * [Service configurator](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#service-configurator)
+* [Scanning assemblies](/gravity00/SimpleSoft.Extensions.DependencyInjection/wiki/Tutorial#scanning-assemblies)
 
 ## How can I use this library?
 Here are some of the ways you can use this little library:
 
 1. **Scanning assemblies for services** - if your dependency injection requirements aren't too complex, allowing the usage of `IServiceCollection` facade interface, and creating methods like `AddMvc` for you business logic is out of question because you use CI and use a plugin system to load your services, you can use `ServiceAttribute` or `IServiceConfigurator` classes to scan your assemblies and load them into the service collection;
-2. **`IServiceConfigurator` to aggregate related registrations** - if you wan't to put all related service registrations into a single bag, you can create `IServiceConfigurator` implementations and scan of manually add them into the services collection;
+2. **`IServiceConfigurator` to aggregate related registrations** - if you wan't to put all related service registrations into a single bag, you can create `IServiceConfigurator` implementations and scan or manually add them into the services collection;
 
 ## Installation
 SimpleSoft's DependencyInjection can be installed via [NuGet](https://www.nuget.org/packages/SimpleSoft.Extensions.DependencyInjection) packages. Just run the following command in your project or search for it in Visual Studio NuGet package explorer:
@@ -125,4 +126,57 @@ public class LoggerConfigurator : IServiceConfigurator
 			});
 	}
 }
+```
+## Scanning assemblies
+To help scanning assemblies for classes marked with the `ServiceAttribute` or implementing `IServiceConfigurator` interface, the library offers some extension methods for that. Because you can use both the attributes and configurators, the following code uses all the available options:
+```csharp
+public interface ILogger
+{
+	void Log(string message);
+}
+
+[Service(TypesToRegister = new[] {typeof(ILogger)})]
+public class Logger : ILogger, IDisposable
+{
+	private readonly LoggerOptions _options;
+
+	public Logger(LoggerOptions options)
+	{
+		_options = options;
+	}
+
+	public void Log(string message)
+	{
+		if (_options.Enabled)
+			Console.WriteLine(message);
+	}
+
+	public void Dispose()
+	{
+		//  do nothing
+	}
+}
+
+public class LoggerOptions
+{
+	public bool Enabled { get; set; }
+}
+
+public class LoggerConfigurator : IServiceConfigurator
+{
+	public void Configure(IServiceCollection services)
+	{
+		services.AddSingleton(k => new LoggerOptions
+		{
+			Enabled = true
+		});
+	}
+}
+```
+To scan the assembly and register everything into the `IServiceCollection`, one could use the following code:
+```csharp
+var provider =
+	new ServiceCollection()
+		.AddServicesFrom(typeof(Logger).GetTypeInfo().Assembly)
+		.BuildServiceProvider();
 ```
